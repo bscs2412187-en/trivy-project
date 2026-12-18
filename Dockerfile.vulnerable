@@ -1,0 +1,8 @@
+# Deliberately old base image and old libraries (lab only, for the "before" scan)
+FROM python:3.8
+WORKDIR /app
+COPY requirements-old.txt .
+RUN pip install --no-cache-dir -r requirements-old.txt
+COPY . .
+EXPOSE 5000
+CMD ["gunicorn", "-b", "0.0.0.0:5000", "app:app"]
